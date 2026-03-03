@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let staff=[
+            {
+                id:1,
+                name: "Nguyen Van A",
+                age: 19,
+                salary: 100,
+                position:"developer"
+            },
+            {
+                id:2,
+                name: "Dao Thi A",
+                age: 35,
+                salary: 200,
+                position:"tester"
+            },
+            {
+                id:3,
+                name: "Tran Thi B",
+                age: 25,
+                salary: 300,
+                position:"tester"
+            },
+            {
+                id:4,
+                name: "Pham Van C",
+                age: 30,
+                salary: 400,
+                position:"developer"
+            },
+            {
+                id:5,
+                name: "Tran Thi D",
+                age: 20,
+                salary: 500,
+                position:"intern"
+            },
+            {
+                id:6,
+                name: "Mai Van E",
+                age: 45,
+                salary: 600,
+                position:"manager"
+            },
+        ];
+        let choice;
+        do {
+            choice=prompt(`
+            ---Quản lí nhân viên---
+            1. Thêm nhân viên
+            2. Xóa nhân viên
+            3. Hiển thị danh sách nhân viên
+            4. Cập nhật thông tin nhân viên
+            5. Tìm kiếm nhân viên
+            6. Lọc nhân viên theo chức vụ
+            7. Tính tổng lương công ty 
+            8. Sắp xếp nhân viên theo lương
+            9. Tìm kiếm nhân viên theo khoảng lương
+            0. Thoát chương trình`);
+            if (choice===null) {
+                alert("Thoát chương trình")
+                break;
+            }
+            choice=Number(choice);
+            // if (choice<0||choice>9||isNaN(choice)) {
+            //     alert("Lựa chọn không hợp lệ. Hãy nhập lại");
+            //     break;
+            // }
+            switch (choice) {
+                case 1:
+                    createStaff();
+                    break;
+                case 2:
+                    delStaff();
+                    break;
+                case 3:
+                    displayStaff();
+                    break;
+                case 4:
+                    updateStaff();
+                    break;
+                case 5:
+                    searchStaff();
+                    break;
+                case 6:
+                    filterPosition();
+                    break;
+                case 7:
+                    totalSalary();
+                    break;
+                case 8:
+                    sortSalary();
+                    break;
+                case 9:
+                    searchSalaryRange();
+                    break;
+                case 0: 
+                    alert("Thoát chương trình!!!")
+                    break;
+                
+                default:
+                    alert("Lựa chọn không hợp lệ. Hãy nhập lại")
+                    break;
+            }
+        } while (choice!==0);
+
+        // thêm nhân viên
+        function createStaff() {
+            let id=+prompt("Nhập ID nhân viên mới");
+            let checkId=staff.some(ele=>ele.id===id);
+            if (checkId) {
+                alert("ID đã tồn tại, xui lòng nhập  ID khác")
+                return;
+            }
+
+            let name =prompt("Nhập tên nhân viên mới");
+             let checkName=staff.some(ele=>ele.name===name);
+            if (checkName) {
+                alert("Tên  đã tồn tại, xui lòng nhập  ID khác")
+                return;
+            }
+            let age=+prompt("Nhập tuổi nhân viên mới");
+            if (isNaN(age)|| age<18) {
+                alert("Tuổi nhân viên không hợp lệ")
+                return;
+            }
+            let salary=+prompt("Nhập lương nhân viên mới");
+            if (salary<0||isNaN(salary)) {
+                alert("Lương nhân viên không hợp lệ");
+                return;
+            }
+
+            let position =prompt("Nhập chức vụ nhân viên(Developer/ Tester/ Manager/ Intern)")
+             if (position!=="developer"&& position!=="tester" && position!=="manager"&& position!=="intern") {
+                    alert("Chức vụ nhập vào không hợp lệ!")
+                    return; 
+            }
+
+            let newStaff={
+                id:id,
+                name:name,
+                age:age,
+                salary:salary,
+                position:position,
+            }
+            staff.push(newStaff);
+            console.log(staff);
+            alert(`Đã thêm nhân viên ${name}`);
+        }
+
+        // xáo nhân viên
+        function delStaff() {
+            let name=prompt("Nhập tên nhân viên muốn xóa");
+            if (name) {
+                let findName=staff.findIndex(ele=>ele.name.toLowerCase()===name.toLowerCase());
+            if (findName!==-1) {
+                alert(`Tìm thấy nhân viên ${name}`);
+                let choice=prompt("Bạn xác nhận xóa nhân viên này không(yes/no)?");
+                choice=choice.toLowerCase();
+                if (choice==="yes") {
+                    staff.splice(findName,1);
+                    console.log(staff);
+                    alert("Xóa nhân viên thành công")
+        
+                } else {
+                    alert("Hủy thao tác xóa. Nhân viên không bị xóa khỏi danh sách")
+                }
+            } else {
+                alert("Tên nhân viên không tồn tại")
+            }
+            } else {
+             alert("Hủy chức năng xóa");   
+            }
+        }
+
+        // hiển thị danh sách nhân viên 
+        function displayStaff() {
+            console.log("Danh sách nhân viên công ty");
+            
+            let displayStaff=staff.forEach(ele=>console.log(ele))
+        }
+
+        // cập nhật thông tin nhân viên
+        function updateStaff() {
+            let name=prompt("Nhập tên nhân viên cần cập nhật");
+            if (name) {
+                let findName=staff.findIndex(ele=>ele.name.toLowerCase()===name.toLowerCase())
+            if (findName!==-1) {
+                alert(`Nhân viên tìm thấy : ${name}`);
+                let salary=prompt("Nhập lương nhân viên ");
+                let position =prompt("Nhập chức vụ nhân viên (Developer/ Tester/ Manager/ Intern)")
+                staff[findName].salary=salary;
+                staff[findName].position=position;
+                alert(`Cập nhật thành công nhân viên : ${name}`)
+            } else {
+                alert("Tên nhân viên không tồn tại")
+            }
+            } else {
+                alert("Hủy chức năng cập nhật");
+            }
+        }
+
+        // tìm kiếm theo tên và chức vụ
+        function searchStaff() {
+            
+            let choice;
+            do {
+                 choice=prompt(`Bạn muốn tìm kiếm theo: 
+            1. Tìm kiếm theo tên
+            2. Tìm kiếm theo chức vụ
+            0. Thoát`);
+            if (choice===null) {
+                alert("Thoát chức năng tìm kiếm");
+                break ;
+            } 
+            choice=Number(choice);
+                switch (choice) {
+                    case 1:
+                        let name=prompt("Nhập tên nhân viên cần tìm kiếm");
+                        if (name) {
+                            let findName=staff.filter(ele=>ele.name.toLowerCase()===name.toLowerCase())
+                        // console.log(findName);
+                            if (findName) {
+                               
+                                let display=findName.forEach(ele=>console.log(`Nhân viên tìm thấy
+                                Tên: ${ele.name}
+                                Lương: ${ele.salary}
+                                Chức vụ :${ele.position}`))
+                                
+                            } else {
+                                alert("Tên nhân viên không tồn tại");
+                            }
+                        } else {
+                           alert("Hủy tìm kiếm") 
+                        }
+                        break;
+                    case 2:
+                        let position =prompt("Nhập chức vụ nhân viên (Developer/ Tester/ Manager/ Intern)")
+                        if (position) {
+                            let findPosition=staff.filter(ele=>ele.position.toLowerCase()===position.toLowerCase())
+                           if (findPosition.length>0) {
+                             console.log(`Các nhân viên tìm thấy theo chức vụ ${position}`);
+                             console.log(findPosition);
+            
+                           } else {
+                            alert("Không tìm thấy nhân viên thỏa mãn")
+                           }
+                        } else{
+                            alert("Hủy tìm kiếm")
+                        }
+                            break;
+                    default:
+                        break;
+                }
+            } while (choice!==0);
+        }
+
+
+        // LỌC NHÂN VIÊN THEO CHỨC VỤ
+        function filterPosition(params) {
+            let position=prompt("Nhập chức vụ cần lọc (Developer/ Tester/ Manager/ Intern)");
+            position=position.toLowerCase();
+            if (position) {
+                if (position!=="developer"&& position!=="tester" && position!=="manager"&& position!=="intern") {
+                    alert("Chức vụ nhập vào không hợp lệ!")
+                    return;   
+                } else{
+                    let filterPosition=staff.filter(ele=>ele.position.toLowerCase()===position.toLowerCase())
+                    console.log("Lọc nhân viên theo chức vụ ", position);
+                    console.log(filterPosition);
+            }
+        } else{
+             alert("Hủy chức năng lọc");
+        }
+    }
+
+
+    // Tính tổng lương công ty
+        function totalSalary() {
+            let total=staff.reduce((acc,cur)=>acc+=cur.salary,0);
+            console.log("Tổng lương của công ty hiện tại là: ",total, "VNĐ");
+        }
+
+        // sắp xếp nhân viên theo lương
+
+        function sortSalary() {
+            let i=[...staff];
+            let r=[...staff];
+            
+            let increasing = i.sort((a,b)=>a.salary-b.salary);
+            console.log("Sắp xếp lương tăng dần",increasing);
+            let reduce = r.sort((a,b)=>b.salary-a.salary);
+            console.log("Sắp xếp lương giảm dần",reduce);
+            
+        }
+
+        function searchSalaryRange(params) {
+            let lowSalary=+prompt("Nhập khoảng lương thấp");
+            let highSalary=+prompt("Nhập khoảng lương cao");
+            if (lowSalary<0||isNaN(lowSalary)|| highSalary<0||isNaN(highSalary)) {
+                alert("Lương nhập vào phải là số và lớn hơn 0");
+                return;
+            }
+            if (lowSalary>highSalary) {
+                alert("Khoảng lương thấp phải nhỏ hơn khoảng lương cao!");
+                return;
+            }
+            let rangeSalary = staff.filter((ele)=>(ele.salary>=lowSalary&& ele.salary<=highSalary)?ele:"Không có nhân viên trong khoảng lương này")
+            let s= staff.reduce((a,c)=>(c.salary>=lowSalary&&c.salary<=highSalary)===true?a+=c:"Không tìm thấy lương nhân viên trong khoảng.",{})
+            // console.log(rangeSalary);
+            console.log(s);
+            
+             
+        }
+    </script>
+</body>
+</html>
